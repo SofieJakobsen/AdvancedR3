@@ -26,7 +26,18 @@ cv_risk |>
   summarise(across(value, list(mean = mean, sd = sd)))
 ```
 
-
+### 19.4 Exercise: Convert the table code into a function
 
 ```{r}
+create_table_descriptive_stats <- function(data) {
+  data |>
+    dplyr::select(where(is.numeric)) |>
+    tidyr::pivot_longer(everything()) |>
+    dplyr::group_by(name) |>
+    dplyr::summarise(across(value, list(mean = mean, sd = sd)))
+}
+
+create_table_descriptive_stats(targets::tar_read(cv_risk))
+```
+
 ```
