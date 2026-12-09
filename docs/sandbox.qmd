@@ -46,7 +46,7 @@ create_table_descriptive_stats(targets::tar_read(cv_risk))
 ## Plot of counts 
 
 ```{r}
-#cv_risk |>
+# cv_risk |>
 #  dplyr::select(where(is.logical)) |>
 #  tidyr::pivot_longer(everything()) |>
 #  ggplot2::ggplot(aes(x = value)) +
@@ -92,11 +92,11 @@ create_plot_counts2(targets::tar_read(cv_risk))
 
 ```{r}
 model <- outcome_death ~ score2_10y
-#str(model) #tells us the modle is a model (frmular)
-#all.vars(model) #shows us what the model consists of
+# str(model) #tells us the modle is a model (frmular)
+# all.vars(model) #shows us what the model consists of
 
 data <- cv_risk
-subsetted_data <- data |> 
+subsetted_data <- data |>
   select(all.vars(model))
 
 
@@ -105,10 +105,26 @@ transformed_data <- subsetted_data |>
     across(where(is.numeric), \(x) as.vector(scale(x)))
   )
 transformed_data
-
 ```
 
 
 
+```{r}
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
+
+fitted_model |>
+  broom::tidy()
 
 
+fitted_model |>
+  broom::tidy(
+    exponentiate = TRUE
+  ) |>
+  mutate(
+    model = deparse(model, width.cutoff = 200), .before = everything()
+  )
+```
