@@ -13,7 +13,21 @@ format: html
 library(targets)
 tar_config_set(store = here::here("_targets"))
 cv_risk <- tar_read(cv_risk)
+```
 
+
+Notes 
+now we have a function and we want to add it to our pipline. we also open the targets.R file we added the function to the target file and it now shows the function to make the table and the table and now we need to add it to the repport. 
+ONLY functions in the function.R
+
+## Results: Basic stats table 
+
+```{r}
+#| lable: tbl-basic-stats
+#| tbl-cap: "Basic descriptive statistics"
+
+tar_read(table_descriptive_stats) |>
+  knitr::kable()
 ```
 
 
