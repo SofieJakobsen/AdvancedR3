@@ -46,12 +46,12 @@ create_table_descriptive_stats(targets::tar_read(cv_risk))
 ## Plot of counts 
 
 ```{r}
-cv_risk |>
-  dplyr::select(where(is.logical)) |>
-  tidyr::pivot_longer(everything()) |>
-  ggplot2::ggplot(aes(x = value)) +
-  ggplot2::geom_bar() +
-  facet_wrap(vars(name))
+#cv_risk |>
+#  dplyr::select(where(is.logical)) |>
+#  tidyr::pivot_longer(everything()) |>
+#  ggplot2::ggplot(aes(x = value)) +
+#  ggplot2::geom_bar() +
+#  facet_wrap(vars(name))
 
 
 create_plot_counts <- function(data) {
@@ -64,4 +64,51 @@ create_plot_counts <- function(data) {
 }
 
 create_plot_counts(targets::tar_read(cv_risk))
+
+
+create_plot_counts2 <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |>
+    tidyr::pivot_longer(tidyselect::everything()) |>
+    dplyr::mutate(
+      name = snakecase::to_sentence_case(name)
+    ) |>
+    ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(ggplot2::vars(name)) +
+    ggplot2::scale_fill_viridis_d() +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(legend.position = "none") +
+    ggplot2::labs(
+      x = "Binary value",
+      y = "Count"
+    )
+}
+
+create_plot_counts2(targets::tar_read(cv_risk))
 ```
+
+## Building up one model
+
+```{r}
+model <- outcome_death ~ score2_10y
+#str(model) #tells us the modle is a model (frmular)
+#all.vars(model) #shows us what the model consists of
+
+data <- cv_risk
+subsetted_data <- data |> 
+  select(all.vars(model))
+
+
+transformed_data <- subsetted_data |>
+  mutate(
+    across(where(is.numeric), \(x) as.vector(scale(x)))
+  )
+transformed_data
+
+```
+
+
+
+
+

@@ -31,6 +31,10 @@ tar_read(table_descriptive_stats) |>
 ```
 
 
+## Results: basic plot 
+```{r}
+tar_read(plot_counts) 
+```
 
 
 

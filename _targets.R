@@ -66,8 +66,13 @@ list(
   tar_target(
   name = table_descriptive_stats,
   command = create_table_descriptive_stats(cv_risk)
+  ),
+  tar_target(
+    name = plot_counts,
+    command = create_plot_counts2(cv_risk)
   )
 )
+
 
 
 
